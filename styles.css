@@ -375,6 +375,19 @@ a {
   color: var(--ink-on-green);
 }
 
+.btn-light {
+  background-color: var(--bg-card-warm);
+  color: var(--clinic-green-deep);
+  border-color: var(--champagne-line);
+}
+
+.btn-light:hover {
+  background-color: var(--rose-on-green);
+  border-color: var(--rose-on-green);
+  color: var(--clinic-green-deep);
+  transform: translateY(-1px);
+}
+
 .btn-full {
   width: 100%;
 }
@@ -919,8 +932,56 @@ a {
   }
 }
 
+.neuro-skin-block {
+  margin-top: 3rem;
+  padding: 2.25rem 2.4rem;
+  background-color: var(--bg-blush-mist);
+  border: 1px solid var(--antique-rose-border);
+  border-radius: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 1.5rem 2.75rem;
+  align-items: start;
+}
+
+.neuro-skin-title {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--clinic-green-deep);
+}
+
+.neuro-skin-title em {
+  font-style: italic;
+  color: var(--antique-rose-text);
+}
+
+.neuro-skin-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.neuro-skin-copy p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  max-width: 54ch;
+}
+
+@media (max-width: 58rem) {
+  .neuro-skin-block {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.65rem 1.4rem;
+  }
+}
+
 /* ==========================================================================
-   Seção 3 — Protocolos Especializados (Mestre-Detalhe Interativo)
+   Seção 3 — Procedimentos em Grade Editorial & Jornada do Atendimento
    ========================================================================== */
 
 .protocols-section {
@@ -933,192 +994,153 @@ a {
   margin-bottom: 2.35rem;
 }
 
-.protocols-explorer {
+.procedures-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: clamp(1.25rem, 1rem + 1.8vw, 2.5rem);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.protocol-tabs {
+.procedure-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 0.65rem;
-}
-
-.protocol-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  text-align: left;
-  gap: 0.2rem;
-  min-block-size: 3rem;
-  padding: 1.05rem 1.25rem;
+  padding: 1.65rem 1.75rem;
   background-color: var(--bg-card-warm);
   border: 1px solid var(--champagne-line);
-  border-radius: 0.85rem;
-  cursor: pointer;
-  color: var(--ink-primary);
-  font-family: var(--font-body);
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+  border-radius: 1.1rem;
+  transition: border-color 0.22s ease, transform 0.22s ease;
 }
 
-.protocol-tab:hover {
+.procedure-card:hover {
   border-color: var(--antique-rose);
-  background-color: var(--bg-blush-mist);
 }
 
-.protocol-tab.is-active {
-  background-color: var(--clinic-green-deep);
-  border-color: var(--clinic-green-deep);
-  color: var(--ink-on-green);
-  box-shadow: var(--shadow-soft);
-}
-
-.tab-title {
+.procedure-card h3 {
   font-family: var(--font-display);
   font-optical-sizing: none;
   font-variation-settings: 'opsz' 14;
-  font-size: clamp(1.08rem, 1rem + 0.28vw, 1.25rem);
+  font-size: clamp(1.28rem, 1.14rem + 0.42vw, 1.56rem);
   font-weight: 500;
-  color: var(--ink-primary);
-  line-height: 1.25;
-}
-
-.protocol-tab.is-active .tab-title {
-  color: var(--ink-on-green);
-}
-
-.tab-focus {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
-}
-
-.protocol-tab.is-active .tab-focus {
-  color: var(--ink-on-green-muted);
-}
-
-.protocol-detail-stage {
-  background-color: var(--bg-card-warm);
-  border: 1px solid var(--champagne-line);
-  border-radius: var(--radius-soft);
-  padding: 2.25rem 2rem;
-  box-shadow: var(--shadow-editorial);
-}
-
-.protocol-panel[hidden] {
-  display: none;
-}
-
-.panel-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.65rem 1rem;
-  padding-bottom: 1.05rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--champagne-line);
-}
-
-.panel-top h3 {
-  font-size: clamp(1.38rem, 1.18rem + 0.65vw, 1.85rem);
+  line-height: 1.2;
   color: var(--clinic-green-deep);
 }
 
-.panel-tag {
-  display: inline-block;
-  padding: 0.32rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-blush-mist);
-  color: var(--antique-rose-text);
-  font-size: 0.84rem;
-  font-weight: 500;
-}
-
-.panel-description {
-  font-size: 1rem;
+.procedure-card p {
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--ink-secondary);
-  margin-bottom: 1.5rem;
-  max-width: 56ch;
 }
 
-.panel-specs {
-  display: grid;
-  gap: 0.85rem;
-  margin: 0 0 1.85rem;
-  padding: 1.15rem 0;
-  border-top: 1px solid var(--champagne-line);
-  border-bottom: 1px solid var(--champagne-line);
-}
-
-.panel-specs div {
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: 0.4rem 1rem;
-  align-items: baseline;
-}
-
-.panel-specs dt {
-  font-size: 0.82rem;
+.procedure-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  color: var(--clinic-green);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--antique-rose-text);
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
 }
 
-.panel-specs dd {
-  margin: 0;
-  font-size: 0.95rem;
+.procedure-card--cta {
+  background-color: var(--clinic-green-deep);
+  border-color: var(--clinic-green-deep);
+  color: var(--ink-on-green);
+}
+
+.procedure-card--cta h3 {
+  color: var(--rose-on-green);
+}
+
+.procedure-card--cta p {
+  color: var(--ink-on-green-muted);
+}
+
+.procedure-card--cta .btn {
+  margin-top: 0.4rem;
+  align-self: flex-start;
+}
+
+.care-journey {
+  margin-top: 2.75rem;
+  padding-top: 2.35rem;
+  border-top: 1px solid var(--champagne-line);
+}
+
+.journey-heading {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+  font-size: clamp(1.38rem, 1.18rem + 0.5vw, 1.75rem);
+  font-weight: 500;
   color: var(--ink-primary);
+  margin-bottom: 1.35rem;
+}
+
+.journey-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.journey-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem 1.35rem;
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--champagne-line);
+  border-radius: 1rem;
+}
+
+.journey-list strong {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 14;
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: var(--clinic-green-deep);
+}
+
+.journey-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background-color: var(--clinic-green-deep);
+  color: var(--ink-on-green);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.journey-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 58rem) {
-  .protocols-explorer {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .protocol-tabs {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-
-  .protocol-tab {
-    flex: 1 1 auto;
-    min-block-size: 2.85rem;
-    padding: 0.7rem 1rem;
-    border-radius: 0.75rem;
-    align-items: center;
-    text-align: center;
-  }
-
-  .tab-title {
-    font-size: 0.96rem;
-  }
-
-  .tab-focus {
-    display: none;
-  }
-
-  .protocol-detail-stage {
-    padding: 1.5rem 1.25rem;
+  .journey-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 36rem) {
-  .panel-specs div {
+@media (max-width: 44rem) {
+  .procedures-grid,
+  .journey-list {
     grid-template-columns: 1fr;
-    gap: 0.2rem;
   }
 
-  .protocol-panel .btn {
+  .btn-light {
     width: 100%;
   }
 }
@@ -2165,6 +2187,7 @@ a {
 
   .cosmetology-section,
   .protocols-section,
+  .peeling-4d-section,
   .tech-section,
   .specialist-section,
   .space-section,

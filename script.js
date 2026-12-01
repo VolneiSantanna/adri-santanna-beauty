@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
       description:
         'Aumenta a produção de energia celular (ATP), estimula expressivamente a síntese de colágeno e elastina e acelera a recuperação da pele após peelings e protocolos renovadores. O infravermelho alcança camadas mais profundas com forte ação calmante e cicatrizante.',
       cosmetic:
-        'Rejuvenescimento, cicatrização pós-procedimentos, melhora da firmeza e terapia capilar contra queda.'
+        'Rejuvenescimento, cicatrização pós-procedimentos, melhora da firmeza e recuperação da barreira cutânea.'
     },
     blue: {
       nm: '470 nm',
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const interesse = selectedInterest
         ? selectedInterest.value
-        : 'Avaliação Completa de Pele & Cosmetologia';
+        : 'Avaliação de Pele (Corneoterapia)';
       const clientName = clientNameInput ? clientNameInput.value.trim() : '';
 
       const greeting = clientName
