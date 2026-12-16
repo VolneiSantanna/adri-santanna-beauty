@@ -123,9 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Bioestimulação Profunda & Reparo da Pele',
       title: 'Laser Vermelho & Infravermelho',
       description:
-        'Aumenta a produção de energia celular (ATP), estimula expressivamente a síntese de colágeno e elastina e acelera a recuperação da pele após peelings e protocolos renovadores. O infravermelho alcança camadas mais profundas com forte ação calmante e cicatrizante.',
+        'Estimula a produção de energia celular (ATP) e favorece a síntese de colágeno e elastina, apoiando a recuperação da pele após peelings e protocolos renovadores. O infravermelho alcança camadas mais profundas, com ação calmante e de apoio à cicatrização.',
       cosmetic:
-        'Rejuvenescimento, cicatrização pós-procedimentos, melhora da firmeza e recuperação da barreira cutânea.'
+        'apoio ao rejuvenescimento, à recuperação pós-procedimentos, à firmeza e à recuperação da barreira cutânea.'
     },
     blue: {
       nm: '470 nm',
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     waveRole.textContent = info.role;
     waveTitle.textContent = info.title;
     waveDescription.textContent = info.description;
-    waveCosmetic.innerHTML = `<strong>Aplicação na Cosmetologia:</strong> ${info.cosmetic}`;
+    waveCosmetic.innerHTML = `<strong>Aplicação na Corneoterapia:</strong> ${info.cosmetic}`;
   };
 
   waveButtons.forEach((btn, index) => {
